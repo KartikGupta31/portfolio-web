@@ -185,7 +185,7 @@ button {
   margin-top: 8px;
   margin-left: 14px;
   padding: 7px 13px;
-  border-radius: 2px; /* use 0px for completely sharp corners */
+  border-radius: 2px;
   border: 1px solid rgba(198, 243, 107, 0.28);
   background: rgba(198, 243, 107, 0.06);
   color: #dceeb7;
@@ -237,8 +237,9 @@ button {
   min-height: 410px;
   position: absolute;
   top: 42px;
-  left: 50%;
-  transform: translateX(-50%);
+  left: 0;
+  right: 0;
+  margin-inline: auto;
   z-index: 1;
   transform-style: preserve-3d;
 }
@@ -471,7 +472,7 @@ button {
 
 .vertical-label {
   writing-mode: vertical-rl;
-  transform: rotate(360deg);
+  transform: rotate(180deg);
 }
 
 .side-index {
@@ -1023,7 +1024,7 @@ button {
   opacity: .55;
 }
 
-.contact-panel>*:not(.contact-glow) {
+.contact-panel > *:not(.contact-glow) {
   position: relative;
   z-index: 1;
 }
@@ -1066,7 +1067,7 @@ button {
   padding-top: 20px;
 }
 
-.contact-bottom>a {
+.contact-bottom > a {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -1106,8 +1107,8 @@ button {
   color: #818a7d;
 }
 
-.footer>span,
-.footer>a:not(.brand),
+.footer > span,
+.footer > a:not(.brand),
 .footer small {
   font: 9px var(--mono);
   letter-spacing: .08em;
@@ -1147,8 +1148,7 @@ button {
   border: 1px solid #b5ff6d;
 }
 
-@media (hover: none),
-(pointer: coarse) {
+@media (hover: none), (pointer: coarse) {
   * {
     cursor: auto !important;
   }
@@ -1159,9 +1159,7 @@ button {
 }
 
 @keyframes float {
-
-  0%,
-  100% {
+  0%, 100% {
     transform: translateY(0);
   }
 
@@ -1244,22 +1242,28 @@ button {
   }
 
   .hero-stage {
-    min-height: 690px;
+    min-height: 620px;
   }
 
   .portrait-wrap {
-    width: min(76vw, 410px);
-    height: 490px;
-    top: 35px;
+    width: min(74vw, 360px);
+    height: 440px;
+    min-width: 0;
+    min-height: 0;
+    top: 24px;
+    left: 0;
+    right: 0;
+    margin-inline: auto;
   }
 
   .hero-title {
-    left: 2%;
-    bottom: 45px;
+    left: 0;
+    right: 0;
+    bottom: 36px;
   }
 
   .hero-title h1 {
-    font-size: clamp(66px, 15vw, 112px);
+    font-size: clamp(54px, 14.5vw, 108px);
   }
 
   .hero-side {
@@ -1348,7 +1352,7 @@ button {
     gap: 12px;
   }
 
-  .timeline-item>div {
+  .timeline-item > div {
     grid-column: 1 / -1;
     grid-row: 2;
   }
@@ -1379,7 +1383,7 @@ button {
     padding: 22px 0;
   }
 
-  .footer>span {
+  .footer > span {
     order: 3;
     width: 100%;
   }
@@ -1391,26 +1395,36 @@ button {
   }
 
   .hero-stage {
-    min-height: 640px;
+    min-height: 590px;
   }
 
   .portrait-wrap {
     min-width: 0;
-    width: 82vw;
-    height: 430px;
-    top: 35px;
+    width: min(74vw, 300px);
+    height: 380px;
+    min-height: 0;
+    top: 18px;
+    left: 0;
+    right: 0;
+    margin-inline: auto;
   }
 
   .portrait-frame {
-    inset: 5% 7% 11%;
+    inset: 4% 6% 11%;
+  }
+
+  .portrait-frame img {
+    object-position: center 22%;
   }
 
   .hero-title {
-    bottom: 48px;
+    left: 0;
+    right: 0;
+    bottom: 34px;
   }
 
   .hero-title h1 {
-    font-size: 17vw;
+    font-size: 14.8vw;
   }
 
   .hero-bottomline {
@@ -1419,16 +1433,18 @@ button {
   }
 
   .hero-bottomline p {
-    font-size: 10px;
+    font-size: 11px;
+    line-height: 1.6;
   }
 
   .round-link {
     width: 38px;
     height: 38px;
+    flex-shrink: 0;
   }
 
   .hero-meta {
-    padding: 18px 0;
+    padding: 18px 0 8px;
   }
 
   .hero-footer {
@@ -1456,7 +1472,6 @@ button {
 }
 
 @media (prefers-reduced-motion: reduce) {
-
   *,
   *::before,
   *::after {
